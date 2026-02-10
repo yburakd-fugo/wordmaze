@@ -1,0 +1,27 @@
+/* === World 1: Garden Theme === */
+.theme-garden {
+    --color-primary: #4CAF50;
+    --color-primary-dark: #2E7D32;
+    --color-primary-light: #81C784;
+    --color-accent: #FFC107;
+    --color-bg: #F1F8E9;
+    --color-surface: #FFFFFF;
+    --color-text: #1B5E20;
+    --color-text-light: #558B2F;
+
+    --tile-bg: #E8F5E9;
+    --tile-shadow: #A5D6A7;
+    --wall-color: #5D4037;
+}
+
+/* Garden-specific background */
+.theme-garden #app {
+    background: linear-gradient(
+        180deg,
+        #F1F8E9 0%,
+        #E8F5E9 50%,
+        #C8E6C9 100%
+    );
+}
+
+/* Wall color is set via --wall-color variable */

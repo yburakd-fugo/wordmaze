@@ -1,0 +1,37 @@
+{
+  "id": 10,
+  "name": "Bahçe",
+  "world": "garden",
+  "par": 7,
+  "segments": [
+    {
+      "rows": 7,
+      "transition": "up",
+      "start": { "row": 5, "col": 3 },
+      "exit": { "row": 0, "col": 3 },
+      "tiles": [
+        { "row": 0, "col": 2, "letter": "", "type": "wall" },
+        { "row": 0, "col": 3, "letter": "", "type": "exit" },
+        { "row": 0, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 1, "col": 2, "letter": "", "type": "wall" },
+        { "row": 1, "col": 3, "letter": "E", "type": "normal" },
+        { "row": 1, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 2, "col": 2, "letter": "", "type": "wall" },
+        { "row": 2, "col": 3, "letter": "Ç", "type": "gate", "meta": { "requiredLength": 3 } },
+        { "row": 2, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 3, "col": 2, "letter": "", "type": "wall" },
+        { "row": 3, "col": 3, "letter": "H", "type": "cracked", "meta": { "maxUses": 2 } },
+        { "row": 3, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 4, "col": 2, "letter": "", "type": "wall" },
+        { "row": 4, "col": 3, "letter": "A", "type": "normal" },
+        { "row": 4, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 5, "col": 3, "letter": "B", "type": "start" }
+      ]
+    }
+  ]
+}

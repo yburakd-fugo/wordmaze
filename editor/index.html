@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Maze — Level Editor</title>
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <label>Satır: <input type="number" id="input-rows" min="4" max="20" value="10"></label>
+                <label>Sütun: <input type="number" id="input-cols" min="4" max="12" value="8"></label>
+                <button id="btn-new-grid" class="btn">Yeni Grid</button>
+                <label>Yol: <select id="input-num-paths">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                </select></label>
+                <button id="btn-generate" class="btn btn-generate">Seviye Oluştur</button>
+            </div>
+            <div class="toolbar-group">
+                <button id="btn-import" class="btn">İçe Aktar</button>
+                <button id="btn-export" class="btn btn-primary">Dışa Aktar</button>
+                <button id="btn-test" class="btn btn-accent">Oyunda Test Et</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Grid Area -->
+            <div class="grid-wrapper">
+                <div id="grid-container" class="grid-container"></div>
+                <!-- Manual word input (shown when needed) -->
+                <div id="word-input-bar" class="word-input-bar hidden">
+                    <input type="text" id="word-input" placeholder="Kelimeyi yaz...">
+                    <button id="btn-word-ok" class="btn btn-small">Tamam</button>
+                    <button id="btn-word-cancel" class="btn btn-small btn-secondary">İptal</button>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="side-panel">
+                <!-- Mode buttons -->
+                <div class="panel-section">
+                    <h3>Yerleşim</h3>
+                    <div class="btn-group">
+                        <button id="btn-set-start" class="btn mode-btn" data-mode="setStart">Başlangıç Koy</button>
+                        <button id="btn-set-exit" class="btn mode-btn" data-mode="setExit">Çıkış Koy</button>
+                    </div>
+                </div>
+
+                <!-- Path Designer -->
+                <div class="panel-section">
+                    <h3>Yol Tasarımcısı</h3>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-auto-word" checked>
+                        Otomatik kelime yerleştir
+                    </label>
+                    <div id="word-paths-list" class="word-paths-list">
+                        <p class="empty-hint">Henüz yol yok. Hücreler arasında sürükleyin.</p>
+                    </div>
+                </div>
+
+                <!-- Fill -->
+                <div class="panel-section">
+                    <h3>Doldur</h3>
+                    <p class="hint">Boş hücreleri kelimeler ve harflerle doldur.</p>
+                    <button id="btn-fill-empty" class="btn btn-fill">Boşlukları Doldur</button>
+                </div>
+
+                <!-- Walls -->
+                <div class="panel-section">
+                    <h3>Duvarlar</h3>
+                    <p class="hint">Hücre kenarlarına tıklayarak duvar ekle/kaldır.</p>
+                    <div class="btn-group">
+                        <button id="btn-random-walls" class="btn">Rastgele Duvarlar</button>
+                        <button id="btn-clear-walls" class="btn btn-secondary">Duvarları Temizle</button>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="panel-section">
+                    <h3>Ayarlar</h3>
+                    <label>Gerekli Kelime Sayısı:
+                        <input type="number" id="input-required-words" min="1" max="50" value="3">
+                    </label>
+                    <p id="required-words-hint" class="hint" style="margin-top:6px"></p>
+                </div>
+
+                <!-- Clear -->
+                <div class="panel-section">
+                    <button id="btn-clear-all" class="btn btn-danger">Hepsini Temizle</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="file-import" accept=".json" style="display:none">
+
+    <!-- Shared deps from game -->
+    <script src="../js/core/EventBus.js"></script>
+    <script src="../js/core/DictionaryService.js"></script>
+    <!-- Editor logic -->
+    <script src="editor.js"></script>
+</body>
+</html>

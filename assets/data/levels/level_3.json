@@ -1,0 +1,29 @@
+{
+  "id": 3,
+  "name": "Göl Kenarı",
+  "world": "garden",
+  "par": 4,
+  "segments": [
+    {
+      "rows": 5,
+      "transition": "up",
+      "start": { "row": 3, "col": 3 },
+      "exit": { "row": 0, "col": 3 },
+      "tiles": [
+        { "row": 0, "col": 2, "letter": "", "type": "wall" },
+        { "row": 0, "col": 3, "letter": "", "type": "exit" },
+        { "row": 0, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 1, "col": 2, "letter": "", "type": "wall" },
+        { "row": 1, "col": 3, "letter": "L", "type": "normal" },
+        { "row": 1, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 2, "col": 2, "letter": "", "type": "wall" },
+        { "row": 2, "col": 3, "letter": "Ö", "type": "normal" },
+        { "row": 2, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 3, "col": 3, "letter": "G", "type": "start" }
+      ]
+    }
+  ]
+}

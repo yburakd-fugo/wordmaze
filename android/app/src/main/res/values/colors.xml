@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="garden_primary">#4CAF50</color>
+    <color name="garden_primary_dark">#2E7D32</color>
+    <color name="garden_bg">#F1F8E9</color>
+    <color name="white">#FFFFFF</color>
+    <color name="splash_bg">#2E7D32</color>
+</resources>

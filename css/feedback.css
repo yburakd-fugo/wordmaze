@@ -1,0 +1,256 @@
+/* === HUD Word States === */
+.hud-word--neutral {
+    color: var(--color-text-light);
+}
+
+.hud-word--prefix {
+    color: var(--color-primary);
+}
+
+.hud-word--valid {
+    color: var(--color-success);
+}
+
+.hud-word--invalid {
+    color: var(--color-danger);
+}
+
+/* === HUD Word Animations === */
+@keyframes hud-shake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-6px); }
+    30% { transform: translateX(6px); }
+    45% { transform: translateX(-4px); }
+    60% { transform: translateX(4px); }
+    75% { transform: translateX(-2px); }
+    90% { transform: translateX(2px); }
+}
+
+@keyframes hud-bounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes hud-celebrate {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.2); color: var(--color-accent); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); color: var(--color-success); }
+}
+
+.hud-word--shake {
+    animation: hud-shake 0.4s ease;
+}
+
+.hud-word--bounce {
+    animation: hud-bounce 0.2s ease;
+}
+
+.hud-word--celebrate {
+    animation: hud-celebrate 0.8s ease;
+}
+
+/* === Trail Pulse (visited tiles ripple) === */
+@keyframes trail-pulse {
+    0% { box-shadow: 0 0 0 0 var(--color-primary-light); }
+    50% { box-shadow: 0 0 10px 3px var(--color-primary-light); }
+    100% { box-shadow: 0 2px 0 var(--color-primary); }
+}
+
+.tile--trail-pulse {
+    animation: trail-pulse 0.4s ease;
+}
+
+/* === Coin Popup === */
+@keyframes coin-float {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-60px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(0.8);
+    }
+}
+
+.coin-popup {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--color-accent);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    z-index: 100;
+    animation: coin-float 1.2s ease forwards;
+}
+
+/* === Gate Denied Tooltip === */
+@keyframes tooltip-pop {
+    0% { opacity: 0; transform: translate(-50%, 4px) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -8px) scale(0.9); }
+}
+
+.gate-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-danger);
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 50;
+    animation: tooltip-pop 1.5s ease forwards;
+}
+
+.gate-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--color-danger);
+}
+
+/* === Gate Unlock Flash === */
+@keyframes gate-unlock {
+    0% { box-shadow: 0 0 0 0 var(--color-accent); border-color: var(--color-accent); }
+    40% { box-shadow: 0 0 16px 4px var(--color-accent); border-color: var(--color-success); }
+    100% { box-shadow: none; border-color: var(--color-success); }
+}
+
+.tile--gate-unlock {
+    animation: gate-unlock 0.5s ease;
+}
+
+/* === Cracked Tile Crack Animation === */
+@keyframes crack-shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-1deg); }
+    75% { transform: rotate(1deg); }
+}
+
+.tile--cracked.tile--visited {
+    animation: crack-shake 0.3s ease;
+}
+
+/* === Word Complete Burst === */
+@keyframes burst-expand {
+    0% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    60% {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+}
+
+.word-burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        var(--color-accent) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: 90;
+    animation: burst-expand 0.8s ease forwards;
+}
+
+/* === Banked Word Popup === */
+@keyframes banked-float {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+    60% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-50px) scale(1.1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-70px) scale(0.9);
+    }
+}
+
+.banked-word-popup {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--color-success);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+    animation: banked-float 1.4s ease forwards;
+}
+
+/* === Exit Denied Tooltip === */
+.exit-tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-primary-dark);
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 50;
+    animation: tooltip-pop 1.5s ease forwards;
+}
+
+.exit-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--color-primary-dark);
+}
+
+/* === Exit Tile Pulse (when reachable) === */
+@keyframes exit-pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(255, 193, 7, 0.5); }
+    50% { box-shadow: 0 0 20px 4px rgba(255, 193, 7, 0.8); }
+}
+
+.tile--exit {
+    animation: exit-pulse 2s ease-in-out infinite;
+}

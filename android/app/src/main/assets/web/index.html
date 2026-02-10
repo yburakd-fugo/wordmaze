@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#2E7D32">
+    <title>Word Maze</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/themes/garden.css">
+    <link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Menu Screen -->
+        <div id="screen-menu" class="screen">
+            <div class="menu-container">
+                <h1 class="game-title">Word Maze</h1>
+                <p class="game-subtitle">Harflerle yolunu bul</p>
+                <div class="menu-buttons">
+                    <button id="btn-play" class="btn btn-primary">Oyna</button>
+                    <button id="btn-levels" class="btn btn-secondary">Bölümler</button>
+                    <button id="btn-settings" class="btn btn-secondary">Ayarlar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="screen-game" class="screen">
+            <!-- HUD -->
+            <div id="hud" class="hud">
+                <div class="hud-top">
+                    <button id="btn-pause" class="hud-btn">&#10074;&#10074;</button>
+                    <div id="hud-level" class="hud-level">Bölüm 1</div>
+                    <div id="hud-coins" class="hud-coins"><span class="coin-icon">&#9679;</span> <span id="hud-coins-value">0</span></div>
+                </div>
+                <div id="hud-word-counter" class="hud-word-counter hidden"></div>
+                <div id="hud-word" class="hud-word"></div>
+            </div>
+
+            <!-- Grid Container -->
+            <div id="grid-container" class="grid-container"></div>
+
+            <!-- Bottom Controls -->
+            <div class="hud-bottom">
+                <button id="btn-undo" class="hud-btn">Geri Al</button>
+                <button id="btn-hint" class="hud-btn">İpucu</button>
+            </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="screen-level-complete" class="screen">
+            <div class="overlay-container">
+                <h2 class="overlay-title">Tebrikler!</h2>
+                <div id="level-stars" class="level-stars"></div>
+                <div id="level-stats" class="level-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">Kelime</span>
+                        <span id="stat-word" class="stat-value">—</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Adım</span>
+                        <span id="stat-moves" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Kazanılan</span>
+                        <span id="stat-coins" class="stat-value coin-color">+10</span>
+                    </div>
+                </div>
+                <div class="overlay-buttons">
+                    <button id="btn-next-level" class="btn btn-primary">Sonraki Bölüm</button>
+                    <button id="btn-back-menu" class="btn btn-secondary">Ana Menü</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Failed Screen -->
+        <div id="screen-level-failed" class="screen">
+            <div class="overlay-container">
+                <h2 class="overlay-title">Tekrar Dene</h2>
+                <p class="overlay-text">Çıkışa ulaşamadın!</p>
+                <div class="overlay-buttons">
+                    <button id="btn-retry" class="btn btn-primary">Tekrar Dene</button>
+                    <button id="btn-fail-menu" class="btn btn-secondary">Ana Menü</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="screen-pause" class="screen">
+            <div class="overlay-container">
+                <h2 class="overlay-title">Durakladı</h2>
+                <div class="overlay-buttons">
+                    <button id="btn-resume" class="btn btn-primary">Devam Et</button>
+                    <button id="btn-pause-menu" class="btn btn-secondary">Ana Menü</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Select Screen -->
+        <div id="screen-levels" class="screen">
+            <div class="levels-container">
+                <div class="levels-header">
+                    <button id="btn-levels-back" class="hud-btn">&larr;</button>
+                    <h2 class="levels-title">Bölümler</h2>
+                    <div class="levels-world">Bahçe</div>
+                </div>
+                <div id="levels-grid" class="levels-grid"></div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="screen-settings" class="screen">
+            <div class="overlay-container settings-container">
+                <h2 class="overlay-title">Ayarlar</h2>
+                <div class="settings-list">
+                    <div class="settings-row">
+                        <span class="settings-label">Müzik</span>
+                        <button id="toggle-music" class="toggle-btn active" data-setting="music">
+                            <span class="toggle-knob"></span>
+                        </button>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">Ses Efektleri</span>
+                        <button id="toggle-sfx" class="toggle-btn active" data-setting="sfx">
+                            <span class="toggle-knob"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="overlay-buttons">
+                    <button id="btn-settings-back" class="btn btn-secondary">Geri</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="screen-loading" class="screen active">
+            <div class="loading-container">
+                <h1 class="game-title">Word Maze</h1>
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Sözlük yükleniyor...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Modules -->
+    <script src="js/core/EventBus.js"></script>
+    <script src="js/core/ObjectPool.js"></script>
+    <script src="js/core/DictionaryService.js"></script>
+    <script src="js/grid/Tile.js"></script>
+    <script src="js/grid/GridManager.js"></script>
+    <script src="js/input/InputController.js"></script>
+    <script src="js/player/WordBuilder.js"></script>
+    <script src="js/level/LevelValidator.js"></script>
+    <script src="js/level/ProceduralLevelGenerator.js"></script>
+    <script src="js/level/LevelLoader.js"></script>
+    <script src="js/player/PlayerController.js"></script>
+    <script src="js/save/SaveManager.js"></script>
+    <script src="js/audio/AudioManager.js"></script>
+    <script src="js/ui/FeedbackManager.js"></script>
+    <script src="js/ui/UIManager.js"></script>
+    <script src="js/core/GameManager.js"></script>
+    <script src="js/audio/SFXBindings.js"></script>
+</body>
+</html>

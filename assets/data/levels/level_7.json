@@ -1,0 +1,29 @@
+{
+  "id": 7,
+  "name": "Kapı",
+  "world": "garden",
+  "par": 5,
+  "segments": [
+    {
+      "rows": 6,
+      "transition": "up",
+      "start": { "row": 4, "col": 3 },
+      "exit": { "row": 1, "col": 4 },
+      "tiles": [
+        { "row": 1, "col": 3, "letter": "", "type": "wall" },
+        { "row": 1, "col": 4, "letter": "", "type": "exit" },
+
+        { "row": 2, "col": 2, "letter": "", "type": "wall" },
+        { "row": 2, "col": 3, "letter": "S", "type": "normal" },
+        { "row": 2, "col": 4, "letter": "A", "type": "gate", "meta": { "requiredLength": 3 } },
+        { "row": 2, "col": 5, "letter": "", "type": "wall" },
+
+        { "row": 3, "col": 2, "letter": "", "type": "wall" },
+        { "row": 3, "col": 3, "letter": "A", "type": "normal" },
+        { "row": 3, "col": 4, "letter": "", "type": "wall" },
+
+        { "row": 4, "col": 3, "letter": "M", "type": "start" }
+      ]
+    }
+  ]
+}

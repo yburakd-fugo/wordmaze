@@ -1,0 +1,224 @@
+/* === Grid Layout === */
+.grid-container {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    overflow: visible;
+    position: relative;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), 1fr);
+    gap: var(--tile-gap);
+    width: 100%;
+    transform: scale(1.44);
+    transform-origin: center top;
+}
+
+/* === Tile Base === */
+.tile {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: clamp(18px, 5.5vw, 28px);
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    position: relative;
+    will-change: transform, box-shadow;
+    contain: layout style paint;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* === Edge-Based Walls === */
+.wall-top    { border-top: 3px solid var(--wall-color, #5D4037) !important; }
+.wall-right  { border-right: 3px solid var(--wall-color, #5D4037) !important; }
+.wall-bottom { border-bottom: 3px solid var(--wall-color, #5D4037) !important; }
+.wall-left   { border-left: 3px solid var(--wall-color, #5D4037) !important; }
+
+.tile:active {
+    transform: scale(0.9);
+}
+
+/* === Tile States === */
+.tile--normal {
+    background: var(--tile-bg, var(--color-surface));
+    color: var(--color-text);
+    box-shadow: 0 2px 0 var(--tile-shadow, #C8E6C9);
+}
+
+.tile--visited {
+    background: var(--color-primary-light);
+    color: #fff;
+    box-shadow: 0 2px 0 var(--color-primary);
+}
+
+.tile--current {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 0 12px var(--color-primary-light);
+    transform: scale(1.05);
+}
+
+.tile--banked {
+    background: var(--color-success);
+    color: #fff;
+    box-shadow: 0 2px 0 #2E7D32;
+    opacity: 0.85;
+}
+
+/* tile--wall and tile--empty removed: edge-based walls used instead */
+
+.tile--start {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 0 8px var(--color-primary-light);
+}
+
+.tile--exit {
+    background: var(--color-accent);
+    color: var(--color-text);
+    box-shadow: 0 0 8px rgba(255, 193, 7, 0.5);
+}
+
+.tile--exit .exit-label {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 10px;
+    color: var(--color-text);
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.tile--exit-unlocked {
+    background: var(--color-success) !important;
+    box-shadow: 0 0 16px rgba(67, 160, 71, 0.6) !important;
+    transition: background var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* === Obstacle Tiles === */
+.tile--gate {
+    background: var(--color-surface);
+    border: 3px solid var(--color-accent);
+}
+
+.tile--gate .gate-label {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 10px;
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.tile--cracked {
+    background: var(--color-surface);
+    position: relative;
+}
+
+.tile--cracked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 4px,
+        rgba(0, 0, 0, 0.06) 4px,
+        rgba(0, 0, 0, 0.06) 5px
+    );
+    pointer-events: none;
+}
+
+.tile--cracked-1::after {
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 3px,
+        rgba(229, 57, 53, 0.15) 3px,
+        rgba(229, 57, 53, 0.15) 4px
+    );
+}
+
+/* Broken cracked tile (0 uses left) */
+.tile--broken {
+    background: rgba(0, 0, 0, 0.08) !important;
+    color: rgba(0, 0, 0, 0.15) !important;
+    cursor: default !important;
+    box-shadow: none !important;
+    transform: scale(0.92);
+}
+
+.tile--broken::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    background:
+        linear-gradient(135deg, transparent 40%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.05) 42%, transparent 42%),
+        linear-gradient(45deg, transparent 55%, rgba(0,0,0,0.05) 55%, rgba(0,0,0,0.05) 57%, transparent 57%);
+    pointer-events: none;
+}
+
+/* === Feedback Animations === */
+@keyframes tile-valid {
+    0% { box-shadow: 0 0 0 0 var(--color-success); }
+    50% { box-shadow: 0 0 16px 4px var(--color-success); }
+    100% { box-shadow: 0 0 0 0 var(--color-success); }
+}
+
+@keyframes tile-invalid {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+@keyframes tile-bonus {
+    0% { box-shadow: 0 0 0 0 var(--color-accent); }
+    50% { box-shadow: 0 0 20px 6px var(--color-accent); }
+    100% { box-shadow: 0 0 0 0 var(--color-accent); }
+}
+
+.tile--valid-flash {
+    animation: tile-valid 0.4s ease;
+}
+
+.tile--invalid-shake {
+    animation: tile-invalid 0.3s ease;
+}
+
+.tile--bonus-glow {
+    animation: tile-bonus 0.5s ease;
+}
+
+/* === Segment Transitions === */
+@keyframes slide-in-up    { from { transform: translateY(100%); }  to { transform: translateY(0); } }
+@keyframes slide-out-up   { from { transform: translateY(0); }    to { transform: translateY(-100%); } }
+@keyframes slide-in-down  { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes slide-out-down { from { transform: translateY(0); }    to { transform: translateY(100%); } }
+@keyframes slide-in-left  { from { transform: translateX(100%); }  to { transform: translateX(0); } }
+@keyframes slide-out-left { from { transform: translateX(0); }    to { transform: translateX(-100%); } }
+@keyframes slide-in-right { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes slide-out-right{ from { transform: translateX(0); }    to { transform: translateX(100%); } }
+
+.grid--entering {
+    animation: slide-in-up var(--transition-slow) ease-out;
+    will-change: transform;
+}
+
+.grid--exiting {
+    animation: slide-out-up var(--transition-slow) ease-in;
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
